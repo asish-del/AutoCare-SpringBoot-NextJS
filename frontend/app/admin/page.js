@@ -30,8 +30,8 @@ export default function Admin() {
 
   return (
     <>
-      <h2>Admin dashboard</h2>
-      {err && <div className="err">{err}</div>}
+      <header className="page-heading"><h1 className="page-title">Admin dashboard</h1></header>
+      {err && <div className="err" role="alert">{err}</div>}
       {stats && (
         <div className="grid g4">
           <div className="card"><div className="stat">{stats.totalBookings}</div><div className="statlabel">Total bookings ({stats.pending} pending, {stats.inProgress} in progress)</div></div>

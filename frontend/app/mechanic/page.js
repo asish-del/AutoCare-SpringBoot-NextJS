@@ -46,8 +46,8 @@ export default function Mechanic() {
 
   return (
     <>
-      <h2>Mechanic dashboard</h2>
-      {err && <div className="err">{err}</div>}
+      <header className="page-heading"><h1 className="page-title">Mechanic dashboard</h1></header>
+      {err && <div className="err" role="alert">{err}</div>}
       {sum && (
         <>
           {!sum.approved && <div className="err">Your account is awaiting admin approval (certificate and deposit verification).</div>}
@@ -79,7 +79,7 @@ export default function Mechanic() {
               {b.status === 'IN_PROGRESS' && (
                 <>
                   <ProofForm id={b.id} onDone={load} onError={setErr} />
-                  <p><button className="btn orange small" disabled={!(hasOld && hasNew)} onClick={() => act(b.id, 'complete')}>Complete job</button>
+                  <p><button className="btn small" disabled={!(hasOld && hasNew)} onClick={() => act(b.id, 'complete')}>Complete job</button>
                     {!(hasOld && hasNew) && <span className="muted"> &nbsp;Upload both old-part and new-part proof to unlock.</span>}</p>
                 </>
               )}

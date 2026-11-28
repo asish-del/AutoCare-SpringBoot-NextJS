@@ -23,8 +23,8 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="row" style={{ justifyContent: 'space-between' }}><h2>My bookings</h2><Link className="btn" href="/book">+ New booking</Link></div>
-      {err && <div className="err">{err}</div>}
+      <header className="row page-heading" style={{ justifyContent: 'space-between' }}><h1 className="page-title">My bookings</h1><Link className="btn" href="/book">New booking</Link></header>
+      {err && <div className="err" role="alert">{err}</div>}
       {list.length === 0 && <div className="card muted">No bookings yet. Book your first doorstep service.</div>}
       <div className="grid">
         {list.map(({ booking: b, proofs }) => (
